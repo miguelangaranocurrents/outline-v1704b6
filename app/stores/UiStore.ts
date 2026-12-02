@@ -410,6 +410,9 @@ class UiStore {
       this.secondaryRightSidebar = panel;
     } else {
       this.rightSidebar = panel;
+      // Persist so that the stored panel always reflects the last change, not
+      // whichever panel was open the last time an unrelated setting was saved.
+      this.persist();
     }
   };
 

@@ -29,8 +29,12 @@ function isListOpen(token: Token): boolean {
 }
 
 function isListClose(token: Token): boolean {
+  // A checklist's close may already have been converted by processing a later
+  // item of the same list, so it must still be recognised as the list's end.
   return (
-    token.type === "bullet_list_close" || token.type === "ordered_list_close"
+    token.type === "bullet_list_close" ||
+    token.type === "ordered_list_close" ||
+    token.type === "checkbox_list_close"
   );
 }
 
